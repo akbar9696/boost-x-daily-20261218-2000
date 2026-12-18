@@ -59,3 +59,7 @@ console.log(
     : `ok: ${ordered.length} post(s), all from @${ordered[0].handle}`,
 );
 for (const entry of ordered) console.log(`  ${entry.digits} ${entry.href}`);
+if (ordered.length > 1) {
+  const span = BigInt(ordered[ordered.length - 1].digits) - BigInt(ordered[0].digits);
+  console.log(`span: ${span} between first and last status id`);
+}
